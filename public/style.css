@@ -1,0 +1,338 @@
+:root {
+  --bg-color: #f3f4f6;
+  --container-bg: #ffffff;
+  --text-color: #1f2937;
+  --text-muted: #6b7280;
+  --border-color: #e5e7eb;
+  --chat-box-bg: #f9fafb;
+  --chat-box-border: #e5e7eb;
+  
+  --user-bg: #2563eb;
+  --user-text: #ffffff;
+  
+  /* Green for bot (Model) */
+  --bot-bg: #dcfce7; /* Soft light green */
+  --bot-text: #14532d; /* Dark green text for readability */
+  --bot-headings: #166534;
+  --code-bg: rgba(0, 0, 0, 0.05);
+
+  --input-bg: #ffffff;
+  --input-text: #1f2937;
+  --input-border: #d1d5db;
+  --input-focus-border: #2563eb;
+  --input-focus-shadow: rgba(37, 99, 235, 0.15);
+
+  --button-bg: #2563eb;
+  --button-hover: #1d4ed8;
+  --button-text: #ffffff;
+
+  --toggle-btn-hover: #f3f4f6;
+  --toggle-icon-color: #4b5563;
+
+  --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] {
+  --bg-color: #0b0f19;
+  --container-bg: #151f32;
+  --text-color: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border-color: #223047;
+  --chat-box-bg: #0b0f19;
+  --chat-box-border: #223047;
+  
+  --user-bg: #3b82f6;
+  --user-text: #ffffff;
+  
+  /* Green for bot (Model) in dark mode */
+  --bot-bg: #064e3b; /* Deep emerald green */
+  --bot-text: #ecfdf5; /* Light minty green text */
+  --bot-headings: #a7f3d0;
+  --code-bg: rgba(255, 255, 255, 0.1);
+
+  --input-bg: #1e293b;
+  --input-text: #f3f4f6;
+  --input-border: #334155;
+  --input-focus-border: #3b82f6;
+  --input-focus-shadow: rgba(59, 130, 246, 0.3);
+
+  --button-bg: #3b82f6;
+  --button-hover: #2563eb;
+  --button-text: #ffffff;
+
+  --toggle-btn-hover: #1e293b;
+  --toggle-icon-color: #9ca3af;
+
+  --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+  width: 100%;
+  max-width: 650px;
+  margin: 20px;
+  background: var(--container-bg);
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Theme Toggle Button Styling */
+.theme-toggle-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--toggle-icon-color);
+  background-color: transparent;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--toggle-btn-hover);
+  transform: scale(1.05);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.theme-toggle-btn svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+/* Toggle Sun/Moon icons based on current theme */
+[data-theme="dark"] .sun-icon {
+  display: block;
+}
+
+[data-theme="dark"] .moon-icon {
+  display: none;
+}
+
+.sun-icon {
+  display: none;
+}
+
+.moon-icon {
+  display: block;
+}
+
+/* Chat Box Styling */
+.chat-box {
+  height: 450px;
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--chat-box-border);
+  border-radius: 12px;
+  background-color: var(--chat-box-bg);
+  margin-bottom: 20px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  scroll-behavior: smooth;
+}
+
+.message-wrapper {
+  margin: 12px 0;
+  width: 100%;
+  clear: both;
+}
+
+.message {
+  padding: 12px 16px;
+  max-width: 80%;
+  line-height: 1.5;
+  font-size: 15px;
+  word-wrap: break-word;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.message.user {
+  background-color: var(--user-bg);
+  color: var(--user-text);
+  float: right;
+  border-radius: 18px 18px 4px 18px;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.1);
+}
+
+.message.bot {
+  background-color: var(--bot-bg);
+  color: var(--bot-text);
+  float: left;
+  border-radius: 18px 18px 18px 4px;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.05);
+}
+
+/* Markdown elements styling inside the bot chat bubble */
+.message.bot p {
+  margin: 0 0 10px 0;
+}
+
+.message.bot p:last-child {
+  margin-bottom: 0;
+}
+
+.message.bot h1, 
+.message.bot h2, 
+.message.bot h3, 
+.message.bot h4 {
+  font-weight: 700;
+  color: var(--bot-headings);
+  margin: 16px 0 8px 0;
+}
+
+.message.bot h1 { font-size: 1.4em; }
+.message.bot h2 { font-size: 1.3em; }
+.message.bot h3 { font-size: 1.2em; }
+.message.bot h4 { font-size: 1.1em; }
+
+.message.bot ul, 
+.message.bot ol {
+  margin: 8px 0;
+  padding-left: 24px;
+}
+
+.message.bot li {
+  margin-bottom: 4px;
+}
+
+.message.bot strong {
+  font-weight: 700;
+}
+
+.message.bot pre {
+  background-color: var(--code-bg);
+  padding: 10px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 8px 0;
+}
+
+.message.bot code {
+  font-family: 'Courier New', Courier, monospace;
+  background-color: var(--code-bg);
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.message.bot pre code {
+  padding: 0;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+.message.bot hr {
+  border: 0;
+  border-top: 1px solid var(--border-color);
+  margin: 12px 0;
+}
+
+/* Form inputs styling */
+form {
+  display: flex;
+  gap: 12px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 12px 18px;
+  border-radius: 24px;
+  border: 1px solid var(--input-border);
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+input[type="text"]:focus {
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 3px var(--input-focus-shadow);
+}
+
+input[type="text"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button[type="submit"] {
+  padding: 12px 24px;
+  border: none;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  border-radius: 24px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+button[type="submit"]:hover {
+  background-color: var(--button-hover);
+}
+
+button[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Scrollbar Customization for Chat Box */
+.chat-box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-box::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-box::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+.chat-box::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
